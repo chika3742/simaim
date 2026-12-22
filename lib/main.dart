@@ -26,23 +26,27 @@ Future<void> main() async {
   }
   await SoLoud.instance.init(bufferSize: 1024);
   final ogg = File('$chartDir/track.ogg');
-  runApp(MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: PreviewPage(
-      taps: parseTaps(
-        await File('$chartDir/majdata.json').readAsString(),
-        noteSpeedFromSetting(noteSpeedSetting),
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: PreviewPage(
+        taps: parseTaps(
+          await File('$chartDir/majdata.json').readAsString(),
+          noteSpeedFromSetting(noteSpeedSetting),
+        ),
+        images: {
+          for (final name in ['tap', 'tap_each', 'tap_break', 'outline'])
+            name: await _image('$majdataDir/MajdataView/Skin/$name.png'),
+          for (final name in ['Normal', 'Each', 'Break'])
+            name: await _image('$majdataDir/MajdataView/Assets/Sprite/$name.png'),
+        },
+        track: await SoLoud.instance.loadFile(
+          await ogg.exists() ? ogg.path : '$chartDir/track.mp3',
+        ),
+        answer: await SoLoud.instance.loadFile('$majdataDir/MajdataEdit/SFX/answer.wav'),
       ),
-      images: {
-        for (final name in ['tap', 'tap_each', 'tap_break', 'outline'])
-          name: await _image('$majdataDir/MajdataView/Skin/$name.png'),
-        for (final name in ['Normal', 'Each', 'Break'])
-          name: await _image('$majdataDir/MajdataView/Assets/Sprite/$name.png'),
-      },
-      track: await SoLoud.instance.loadFile(await ogg.exists() ? ogg.path : '$chartDir/track.mp3'),
-      answer: await SoLoud.instance.loadFile('$majdataDir/MajdataEdit/SFX/answer.wav'),
     ),
-  ));
+  );
 }
 
 Future<ui.Image> _image(String path) async => decodeImageFromList(await File(path).readAsBytes());
@@ -139,7 +143,8 @@ class _PreviewPageState extends State<PreviewPage> with SingleTickerProviderStat
     _frames++;
     if (micros - _statsSince >= 1000000) {
       setState(() {
-        _stats = '${t.toStringAsFixed(3)} s   speed x$_speed   offset ${(_offset * 1000).round()} ms\n'
+        _stats =
+            '${t.toStringAsFixed(3)} s   speed x$_speed   offset ${(_offset * 1000).round()} ms\n'
             'fps $_frames   worst frame ${_worstFrameMs.toStringAsFixed(1)} ms   '
             'frames over 16.7 ms: $_slowFrames\n'
             'clock vs engine: max ${(_maxError * 1000).toStringAsFixed(1)} ms   taps ${widget.taps.length}\n'
@@ -233,7 +238,9 @@ class _PreviewPageState extends State<PreviewPage> with SingleTickerProviderStat
           body: Stack(
             fit: StackFit.expand,
             children: [
-              Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _painter))),
+              Positioned.fill(
+                child: RepaintBoundary(child: CustomPaint(painter: _painter)),
+              ),
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: Text(
