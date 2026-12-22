@@ -1,1 +1,2 @@
-export "./src/chart_scanner.dart";
+export "src/parser.dart";
+export "src/scanner.dart";

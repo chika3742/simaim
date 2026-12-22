@@ -55,7 +55,7 @@ class TimeSignatureChange {
 }
 
 /// A problem found at [range] of the source.
-class ChartError {
+class ChartScanError {
   /// The range of the source text that has an issue.
   final ChartTextRange range;
 
@@ -67,7 +67,7 @@ class ChartError {
 
 typedef ChartScanResult = ({
   List<Segment> segments,
-  List<ChartError> errors,
+  List<ChartScanError> errors,
   List<TimeSignatureChange> timeSignatures,
 });
 
@@ -84,7 +84,7 @@ ChartScanResult scanChart(String text, double first) {
   final notes = StringBuffer();
   final segments = <Segment>[];
   final timeSignatures = <TimeSignatureChange>[];
-  final errors = <ChartError>[];
+  final errors = <ChartScanError>[];
 
   void addError(int start, int end, String message) {
     errors.add(
