@@ -1,69 +1,7 @@
-import "constants.dart";
-
-class ChartTextRange {
-  /// inclusive
-  final int start;
-
-  /// exclusive
-  final int end;
-
-  const new({required this.start, required this.end});
-}
-
-/// One comma-separated segment of a chart.
-class Segment {
-  /// Seconds from the start of the track, `&first` included.
-  final double time;
-
-  /// BPM at the segment.
-  final double? bpm;
-
-  /// Note speed factor. This can be zero or a negative value.
-  final double hSpeedFactor;
-
-  /// Text range in the maidata text (from the start of the note to the closing comma).
-  final ChartTextRange range;
-
-  /// Note text without spaces, newlines and comments. Empty string if none.
-  final String notes;
-
-  const new({
-    required this.time,
-    required this.bpm,
-    required this.hSpeedFactor,
-    required this.range,
-    required this.notes,
-  });
-}
-
-/// Time signature such as 3/4 or 6/8.
-class TimeSignature {
-  final int numerator;
-  final int denominator;
-
-  const new(this.numerator, this.denominator);
-}
-
-class TimeSignatureChange {
-  final int segmentIndex;
-  final TimeSignature signature;
-
-  /// Where the `||@beat=` comment is written in the source.
-  final ChartTextRange directiveRange;
-
-  const new({required this.segmentIndex, required this.signature, required this.directiveRange});
-}
-
-/// A problem found at [range] of the source.
-class ChartScanError {
-  /// The range of the source text that has an issue.
-  final ChartTextRange range;
-
-  /// An Error message.
-  final String message;
-
-  const new({required this.range, required this.message});
-}
+import "../constants.dart";
+import "../models/errors.dart";
+import "../models/segment.dart";
+import "../models/time_signature.dart";
 
 typedef ChartScanResult = ({
   List<Segment> segments,
