@@ -1,4 +1,4 @@
-const defaultDivisor = 4.0;
+import "constants.dart";
 
 class ChartTextRange {
   /// inclusive
@@ -208,7 +208,8 @@ ChartScanResult scanChart(String text, double first) {
         );
         notes.clear();
 
-        final interval = fixedInterval ?? (bpm == null ? null : 60 / bpm * 4 / divisor);
+        final interval =
+            fixedInterval ?? (bpm == null ? null : secondsPerMinute / bpm * beatUnit / divisor);
         if (interval == null) {
           if (!bpmErrorIsReported) {
             addError(cur, cur + 1, "BPM is not set at this segment.");
