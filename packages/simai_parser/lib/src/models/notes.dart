@@ -143,7 +143,7 @@ sealed class SlideTrack {
   });
 }
 
-final class SlideTrackWithOverallDuration extends SlideTrack {
+final class SlideTrackWithOverallDuration extends SlideTrack with Equatable {
   final List<SlidePart> parts;
   final double duration;
 
@@ -153,9 +153,12 @@ final class SlideTrackWithOverallDuration extends SlideTrack {
     required this.parts,
     required this.duration,
   });
+
+  @override
+  List<Object?> get props => [wait, isBreak, parts, duration];
 }
 
-final class SlideTrackWithPartDurations extends SlideTrack {
+final class SlideTrackWithSeparatedDurations extends SlideTrack with Equatable {
   final List<SlidePartWithDuration> parts;
 
   const new({
@@ -163,9 +166,12 @@ final class SlideTrackWithPartDurations extends SlideTrack {
     required super.isBreak,
     required this.parts,
   });
+
+  @override
+  List<Object?> get props => [wait, isBreak, parts];
 }
 
-final class Slide extends Note {
+final class Slide extends Note with Equatable {
   final int button;
   final bool isBreak;
   final bool isEx;
@@ -179,4 +185,7 @@ final class Slide extends Note {
     required this.head,
     required this.tracks,
   });
+
+  @override
+  List<Object?> get props => [button, isBreak, isEx, head, tracks];
 }

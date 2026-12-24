@@ -1,4 +1,4 @@
-import "package:simai_parser/simai_parser.dart";
+import "package:simai_parser/src/parser/parse_length.dart";
 import "package:simai_parser/src/result.dart";
 import "package:test/test.dart";
 
