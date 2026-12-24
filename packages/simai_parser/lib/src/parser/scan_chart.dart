@@ -5,7 +5,7 @@ import "../models/time_signature.dart";
 
 typedef ChartScanResult = ({
   List<Segment> segments,
-  List<ChartScanError> errors,
+  List<RangedChartError> errors,
   List<TimeSignatureChange> timeSignatures,
 });
 
@@ -22,13 +22,13 @@ ChartScanResult scanChart(String text, double first) {
   final notes = StringBuffer();
   final segments = <Segment>[];
   final timeSignatures = <TimeSignatureChange>[];
-  final errors = <ChartScanError>[];
+  final errors = <RangedChartError>[];
 
   void addError(int start, int end, String message) {
     errors.add(
       .new(
         range: .new(start: start, end: end),
-        message: message,
+        error: ChartScanError(message: message),
       ),
     );
   }

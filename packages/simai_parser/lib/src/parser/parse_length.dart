@@ -5,8 +5,8 @@ import "../result.dart";
 /// [wait] is null when it is not written and the BPM is unset.
 typedef NoteLength = ({double? wait, double duration});
 
-Result<NoteLength, ChartParseError> parseLength(String content, double? bpm) {
-  Result<double?, ChartParseError> beatInterval(double? bpm) {
+Result<NoteLength, NoteParseError> parseLength(String content, double? bpm) {
+  Result<double?, NoteParseError> beatInterval(double? bpm) {
     if (bpm == null) {
       return .ok(null);
     }
@@ -17,7 +17,7 @@ Result<NoteLength, ChartParseError> parseLength(String content, double? bpm) {
     return .ok(secondsPerMinute / bpm);
   }
 
-  Result<double, ChartParseError> ratioToDuration(String ratio, double? bpm) {
+  Result<double, NoteParseError> ratioToDuration(String ratio, double? bpm) {
     if (bpm == null) {
       return .err(const .new(message: "Set a BPM before this statement."));
     }
@@ -45,7 +45,7 @@ Result<NoteLength, ChartParseError> parseLength(String content, double? bpm) {
     return .ok(secondsPerMinute / bpm * beatUnit / divisionsPerBar * count);
   }
 
-  Result<double, ChartParseError> tryParseDouble(String input, String label) {
+  Result<double, NoteParseError> tryParseDouble(String input, String label) {
     final n = double.tryParse(input);
     if (n == null || !n.isFinite || n.isNegative) {
       return .err(.new(message: "Invalid value for $label."));
@@ -54,7 +54,7 @@ Result<NoteLength, ChartParseError> parseLength(String content, double? bpm) {
   }
 
   // parses ratio (like 8:3) or duration (like 1.5)
-  Result<double, ChartParseError> lengthToDuration(String length, double? bpm) {
+  Result<double, NoteParseError> lengthToDuration(String length, double? bpm) {
     if (length.contains(":")) {
       return ratioToDuration(length, bpm);
     } else {
@@ -62,7 +62,7 @@ Result<NoteLength, ChartParseError> parseLength(String content, double? bpm) {
     }
   }
 
-  final Result<(double?, double), ChartParseError> result = switch (content.split("#")) {
+  final Result<(double?, double), NoteParseError> result = switch (content.split("#")) {
     // e.g. 8:3
     [final ratio] => beatInterval(bpm).zip(ratioToDuration(ratio, bpm)),
     // e.g. #1.234

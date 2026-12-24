@@ -21,7 +21,7 @@ void main() {
 
     for (final c in cases) {
       test(c.$1, () {
-        final result = splitNotes(
+        final result = splitNote(
           .new(time: 0, bpm: 0, hSpeedFactor: 0, range: .new(start: 0, end: 0), notes: c.$2),
         );
         expect(result.groups, c.$3);

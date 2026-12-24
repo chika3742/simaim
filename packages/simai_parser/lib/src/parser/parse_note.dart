@@ -6,7 +6,7 @@ import "../models/notes.dart";
 import "../result.dart";
 import "parse_length.dart";
 
-typedef NoteParseResult = ({Note? note, List<ChartParseError> errors});
+typedef NoteParseResult = ({Note? note, List<NoteParseError> errors});
 
 NoteParseResult parseNote(String text, double? bpm) {
   final parser = _NoteParser(bpm: bpm);
@@ -43,7 +43,7 @@ class _NoteParser {
 
   new({required this.bpm});
 
-  final errors = <ChartParseError>{};
+  final errors = <NoteParseError>{};
 
   static final _notePattern = RegExp(r"^([A-E]?)(\d?)([^\[]*)(?:\[([^\]]*)(\]?))?(.*)$");
   static final _starPattern = RegExp(r"\$+");

@@ -236,7 +236,7 @@ void main() {
           expect(
             result.errors.map((e) => (e.range.start, e.range.end)),
             equals(c.errors),
-            reason: "Messages: ${result.errors.map((e) => e.message)}",
+            reason: "Messages: ${result.errors.map((e) => e.error.message)}",
           );
         });
       }

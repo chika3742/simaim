@@ -11,3 +11,5 @@ const minButtonNumber = 1;
 const maxButtonNumber = 8;
 
 const maxCTouchSensorNumber = 2;
+
+const pseudoEachShiftSeconds = 0.001;
