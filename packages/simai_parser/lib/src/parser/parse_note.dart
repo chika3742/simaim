@@ -54,8 +54,6 @@ class _NoteParser {
   static final _slideHeadTypePattern = RegExp(r"[@?!]");
 
   Note? parse(String text) {
-    errors.clear();
-
     if (_slidePattern.firstMatch(text) case final slideMatch?) {
       final _SlideMatchSegments segments = (
         headButton: slideMatch.group(1)!,
@@ -67,6 +65,7 @@ class _NoteParser {
 
     final match = _notePattern.firstMatch(text);
     if (match == null) {
+      _addError("Cannot read the note.");
       return null;
     }
     final _NoteMatchSegments segments = (
@@ -146,7 +145,7 @@ class _NoteParser {
     _checkModifiers(segments.modifiers, "f");
     if (segments.length != null) {
       _addError(
-        "TOUCH cannot have a length. If you want to make this TOUCH HOLD, add a 'h' before '[${segments.length}]'.",
+        "TOUCH cannot have a length. If you want to make this TOUCH HOLD, add an 'h' before '[${segments.length}]'.",
       );
     }
 
@@ -223,18 +222,8 @@ class _NoteParser {
   }
 
   Sensor? _parseSensor(_NoteMatchSegments segments) {
-    final SensorArea? sensorArea = switch (segments.touchArea) {
-      "A" => .a,
-      "B" => .b,
-      "C" => .c,
-      "D" => .d,
-      "E" => .e,
-      _ => null,
-    };
-    if (sensorArea == null) {
-      _addError("Invalid TOUCH sensor area.");
-      return null;
-    }
+    // _notePattern restricts touchArea to A-E
+    final sensorArea = SensorArea.values.byName(segments.touchArea.toLowerCase());
 
     final number = sensorArea == .c && segments.button.isEmpty ? 1 : int.tryParse(segments.button);
     if (number == null) {

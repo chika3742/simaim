@@ -24,7 +24,7 @@ class ChartScanError extends ChartError with Equatable {
   List<Object?> get props => [message];
 }
 
-/// Errors with the range on the chart text.
+/// An error with the range on the chart text.
 class RangedChartError {
   final ChartTextRange range;
   final ChartError error;
