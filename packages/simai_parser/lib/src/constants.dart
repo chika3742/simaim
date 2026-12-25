@@ -13,3 +13,5 @@ const maxButtonNumber = 8;
 const maxCTouchSensorNumber = 2;
 
 const pseudoEachShiftSeconds = 0.001;
+
+const maxDifficultyNumber = 7;

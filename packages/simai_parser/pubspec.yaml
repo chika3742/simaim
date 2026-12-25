@@ -9,6 +9,7 @@ environment:
 
 dependencies:
   equatable: 3.0.0
+  collection: 1.19.1
 
 dev_dependencies:
   test: ^1.25.6
