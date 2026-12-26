@@ -1,4 +1,5 @@
 import "package:simai_parser/simai_parser.dart";
+import "package:simai_parser/src/parser/parse_note.dart";
 import "package:test/test.dart";
 
 void main() {
