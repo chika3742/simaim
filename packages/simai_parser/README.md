@@ -1,6 +1,6 @@
 # simai_parser
 
-Dart porting of `maidata.txt` (maimai fan-made chart notations) parser
+Dart parser for `maidata.txt` (maimai fan-made chart notations)
 
 ## Features
 
