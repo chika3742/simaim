@@ -1,4 +1,5 @@
 import "package:collection/collection.dart";
+import "package:equatable/equatable.dart";
 
 import "../constants.dart";
 
@@ -14,11 +15,14 @@ final _defaultKeyOrder = [
 
 typedef _MaidataEntry = ({String key, String value, String trailingSpaces});
 
-class Maidata {
+class Maidata with Equatable {
   /// Text before the first entry.
   final String header;
 
   final List<_MaidataEntry> _entries;
+
+  @override
+  List<Object?> get props => [header, _entries];
 
   const new _({required this.header, required this._entries});
 
